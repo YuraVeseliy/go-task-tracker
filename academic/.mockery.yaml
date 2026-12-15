@@ -1,0 +1,11 @@
+template: testify
+packages:
+  github.com/student/go-task-tracker/academic/internal/services/academicService:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: mocks.go
+      pkgname: mocks
+      structname: "{{.InterfaceName}}"
+    interfaces:
+      AcademicStorage:
+      ProfileClient:

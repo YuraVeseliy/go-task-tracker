@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package tracker.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "github.com/student/go-task-tracker/task/internal/pb/task_api";
+
+service TaskService {
+  rpc CreateUser(CreateUserRequest) returns (User) {
+    option (google.api.http) = { post: "/users" body: "*" };
+  }
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option (google.api.http) = { get: "/users" };
+  }
+  rpc GetUser(GetUserRequest) returns (User) {
+    option (google.api.http) = { get: "/users/{id}" };
+  }
+  rpc CreateTask(CreateTaskRequest) returns (Task) {
+    option (google.api.http) = { post: "/tasks" body: "*" };
+  }
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse) {
+    option (google.api.http) = { get: "/tasks" };
+  }
+  rpc GetTask(GetTaskRequest) returns (Task) {
+    option (google.api.http) = { get: "/tasks/{id}" };
+  }
+  rpc UpdateTaskStatus(UpdateTaskStatusRequest) returns (Task) {
+    option (google.api.http) = { patch: "/tasks/{id}/status" body: "*" };
+  }
+}
+
+message User {
+  string id = 1;
+  string name = 2;
+  string role = 3;
+}
+
+message Task {
+  string id = 1;
+  string user_id = 2;
+  string title = 3;
+  string status = 4;
+  int64 version = 5;
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string role = 2;
+}
+
+message ListUsersRequest {}
+
+message ListUsersResponse { repeated User users = 1; }
+
+message GetUserRequest { string id = 1; }
+
+message CreateTaskRequest {
+  string user_id = 1;
+  string title = 2;
+}
+
+message ListTasksRequest {
+  string user_id = 1;
+  string status = 2;
+}
+
+message ListTasksResponse { repeated Task tasks = 1; }
+
+message GetTaskRequest { string id = 1; }
+
+message UpdateTaskStatusRequest {
+  string id = 1;
+  string status = 2;
+}

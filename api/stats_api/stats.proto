@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package tracker.v1;
+
+import "google/api/annotations.proto";
+import "academic_api/academic.proto";
+import "task_api/task.proto";
+
+option go_package = "github.com/student/go-task-tracker/stats/internal/pb/stats_api";
+
+service StatsService {
+  rpc GetUserStats(GetUserStatsRequest) returns (UserStats) {
+    option (google.api.http) = { get: "/users/{id}/stats" };
+  }
+  rpc GetStudentStats(GetUserStatsRequest) returns (LabStats) {
+    option (google.api.http) = { get: "/students/{id}/stats" };
+  }
+  rpc GetCourseStats(GetCourseRequest) returns (LabStats) {
+    option (google.api.http) = { get: "/courses/{id}/stats" };
+  }
+  rpc GetLabStats(GetLabRequest) returns (LabStats) {
+    option (google.api.http) = { get: "/labs/{id}/stats" };
+  }
+}
+
+message UserStats {
+  User user = 1;
+  int64 total = 2;
+  int64 done = 3;
+  double percent = 4;
+}
+
+message GetUserStatsRequest { string id = 1; }
+
+message LabStats {
+  int64 total = 1;
+  int64 submitted = 2;
+  int64 graded = 3;
+  optional double average_grade = 4;
+  repeated LabWork works = 5;
+}

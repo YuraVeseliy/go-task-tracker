@@ -1,0 +1,162 @@
+name: study-task-tracker
+
+x-kafka-topics: &kafka-topics
+  KAFKA_TASK_TOPIC: ${KAFKA_TASK_TOPIC:-task.events}
+  KAFKA_ACADEMIC_TOPIC: ${KAFKA_ACADEMIC_TOPIC:-academic.events}
+
+x-postgres: &postgres
+  image: postgres:16-alpine
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+
+services:
+  task-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: task_app
+      POSTGRES_PASSWORD: task_dev
+      POSTGRES_DB: task_db
+    volumes:
+      - task_db_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:15432:5432"
+
+  academic-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: academic_app
+      POSTGRES_PASSWORD: academic_dev
+      POSTGRES_DB: academic_db
+    volumes:
+      - academic_db_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:15433:5432"
+
+  stats-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: stats_app
+      POSTGRES_PASSWORD: stats_dev
+      POSTGRES_DB: stats_db
+    volumes:
+      - stats_db_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:15434:5432"
+
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      <<: *kafka-topics
+      CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:19092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://127.0.0.1:19092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    ports:
+      - "127.0.0.1:19092:19092"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |-
+          for topic in "$$KAFKA_TASK_TOPIC" "$$KAFKA_ACADEMIC_TOPIC"; do
+            /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic "$$topic" --partitions 1 --replication-factor 1 || exit 1
+          done
+      interval: 10s
+      timeout: 15s
+      retries: 12
+      start_period: 10s
+
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.4.2
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_READONLY: "true"
+    ports:
+      - "127.0.0.1:8083:8080"
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  task-service:
+    build:
+      context: ./task
+      additional_contexts:
+        shared: ./internal
+    environment:
+      <<: *kafka-topics
+      DATABASE_URL: postgres://task_app:task_dev@task-db:5432/task_db?sslmode=disable
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      task-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+  stats-service:
+    ports:
+      - "127.0.0.1:8082:8082"
+    build:
+      context: ./stats
+      additional_contexts:
+        shared: ./internal
+    environment:
+      <<: *kafka-topics
+      DATABASE_URL: postgres://stats_app:stats_dev@stats-db:5432/stats_db?sslmode=disable
+      LOG_LEVEL: debug
+    restart: on-failure
+    depends_on:
+      stats-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  academic-service:
+    ports:
+      - "127.0.0.1:8081:8081"
+    build:
+      context: ./academic
+      additional_contexts:
+        shared: ./internal
+    environment:
+      <<: *kafka-topics
+      DATABASE_URL: postgres://academic_app:academic_dev@academic-db:5432/academic_db?sslmode=disable
+    depends_on:
+      academic-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+volumes:
+  task_db_data:
+  academic_db_data:
+  stats_db_data:
+  kafka_data:

@@ -1,0 +1,500 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "academic_api/academic.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "AcademicService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/courses": {
+      "get": {
+        "operationId": "AcademicService_ListCourses",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListCoursesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      },
+      "post": {
+        "operationId": "AcademicService_CreateCourse",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Course"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateCourseRequest"
+            }
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      }
+    },
+    "/courses/{course_id}/labs": {
+      "get": {
+        "operationId": "AcademicService_ListLabs",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListLabsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      },
+      "post": {
+        "operationId": "AcademicService_CreateLab",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Lab"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AcademicServiceCreateLabBody"
+            }
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      }
+    },
+    "/courses/{course_id}/students/{student_id}": {
+      "put": {
+        "operationId": "AcademicService_EnrollStudent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Enrollment"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AcademicServiceEnrollStudentBody"
+            }
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      }
+    },
+    "/courses/{id}": {
+      "get": {
+        "operationId": "AcademicService_GetCourse",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Course"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      }
+    },
+    "/labs/{id}": {
+      "get": {
+        "operationId": "AcademicService_GetLab",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1Lab"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      }
+    },
+    "/labs/{lab_id}/students/{student_id}/grade": {
+      "put": {
+        "operationId": "AcademicService_GradeLab",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1LabWork"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "lab_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AcademicServiceGradeLabBody"
+            }
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      }
+    },
+    "/labs/{lab_id}/students/{student_id}/submission": {
+      "put": {
+        "operationId": "AcademicService_SubmitLab",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1LabWork"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "lab_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AcademicServiceSubmitLabBody"
+            }
+          }
+        ],
+        "tags": [
+          "AcademicService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "AcademicServiceCreateLabBody": {
+      "type": "object",
+      "properties": {
+        "teacher_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "AcademicServiceEnrollStudentBody": {
+      "type": "object",
+      "properties": {
+        "teacher_id": {
+          "type": "string"
+        }
+      }
+    },
+    "AcademicServiceGradeLabBody": {
+      "type": "object",
+      "properties": {
+        "teacher_id": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "AcademicServiceSubmitLabBody": {
+      "type": "object"
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "v1Course": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "teacher_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "v1CreateCourseRequest": {
+      "type": "object",
+      "properties": {
+        "teacher_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "v1Enrollment": {
+      "type": "object",
+      "properties": {
+        "course_id": {
+          "type": "string"
+        },
+        "student_id": {
+          "type": "string"
+        }
+      }
+    },
+    "v1Lab": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "course_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "v1LabWork": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "course_id": {
+          "type": "string"
+        },
+        "lab_id": {
+          "type": "string"
+        },
+        "student_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "v1ListCoursesResponse": {
+      "type": "object",
+      "properties": {
+        "courses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Course"
+          }
+        }
+      }
+    },
+    "v1ListLabsResponse": {
+      "type": "object",
+      "properties": {
+        "labs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Lab"
+          }
+        }
+      }
+    }
+  }
+}

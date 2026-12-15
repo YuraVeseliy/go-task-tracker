@@ -1,0 +1,53 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Task Service",
+            "type": "go",
+            "request": "launch",
+            "mode": "debug",
+            "program": "${workspaceFolder}/task/cmd/app",
+            "cwd": "${workspaceFolder}/task",
+            "env": {
+                "configPath": "${workspaceFolder}/task/config.yaml",
+                "DATABASE_URL": "postgres://task_app:task_dev@127.0.0.1:15432/task_db?sslmode=disable"
+            }
+        },
+        {
+            "name": "Academic Service",
+            "type": "go",
+            "request": "launch",
+            "mode": "debug",
+            "program": "${workspaceFolder}/academic/cmd/app",
+            "cwd": "${workspaceFolder}/academic",
+            "env": {
+                "configPath": "${workspaceFolder}/academic/config.yaml",
+                "DATABASE_URL": "postgres://academic_app:academic_dev@127.0.0.1:15433/academic_db?sslmode=disable"
+            }
+        },
+        {
+            "name": "Stats Service",
+            "type": "go",
+            "request": "launch",
+            "mode": "debug",
+            "program": "${workspaceFolder}/stats/cmd/app",
+            "cwd": "${workspaceFolder}/stats",
+            "env": {
+                "configPath": "${workspaceFolder}/stats/config.yaml",
+                "DATABASE_URL": "postgres://stats_app:stats_dev@127.0.0.1:15434/stats_db?sslmode=disable",
+                "LOG_LEVEL": "debug"
+            }
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Tracker: all services",
+            "configurations": [
+                "Task Service",
+                "Academic Service",
+                "Stats Service"
+            ],
+            "stopAll": true
+        }
+    ]
+}

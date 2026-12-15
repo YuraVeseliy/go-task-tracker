@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package tracker.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "github.com/student/go-task-tracker/academic/internal/pb/academic_api";
+
+service AcademicService {
+  rpc CreateCourse(CreateCourseRequest) returns (Course) {
+    option (google.api.http) = { post: "/courses" body: "*" };
+  }
+  rpc ListCourses(ListCoursesRequest) returns (ListCoursesResponse) {
+    option (google.api.http) = { get: "/courses" };
+  }
+  rpc GetCourse(GetCourseRequest) returns (Course) {
+    option (google.api.http) = { get: "/courses/{id}" };
+  }
+  rpc EnrollStudent(EnrollStudentRequest) returns (Enrollment) {
+    option (google.api.http) = { put: "/courses/{course_id}/students/{student_id}" body: "*" };
+  }
+  rpc CreateLab(CreateLabRequest) returns (Lab) {
+    option (google.api.http) = { post: "/courses/{course_id}/labs" body: "*" };
+  }
+  rpc ListLabs(ListLabsRequest) returns (ListLabsResponse) {
+    option (google.api.http) = { get: "/courses/{course_id}/labs" };
+  }
+  rpc GetLab(GetLabRequest) returns (Lab) {
+    option (google.api.http) = { get: "/labs/{id}" };
+  }
+  rpc SubmitLab(SubmitLabRequest) returns (LabWork) {
+    option (google.api.http) = { put: "/labs/{lab_id}/students/{student_id}/submission" body: "*" };
+  }
+  rpc GradeLab(GradeLabRequest) returns (LabWork) {
+    option (google.api.http) = { put: "/labs/{lab_id}/students/{student_id}/grade" body: "*" };
+  }
+}
+
+message Course {
+  string id = 1;
+  string teacher_id = 2;
+  string title = 3;
+}
+
+message Enrollment {
+  string course_id = 1;
+  string student_id = 2;
+}
+
+message Lab {
+  string id = 1;
+  string course_id = 2;
+  string title = 3;
+}
+
+message LabWork {
+  string id = 1;
+  string course_id = 2;
+  string lab_id = 3;
+  string student_id = 4;
+  string status = 5;
+  optional int32 grade = 6;
+}
+
+message CreateCourseRequest {
+  string teacher_id = 1;
+  string title = 2;
+}
+
+message ListCoursesRequest { string student_id = 1; }
+
+message ListCoursesResponse { repeated Course courses = 1; }
+
+message GetCourseRequest { string id = 1; }
+
+message EnrollStudentRequest {
+  string course_id = 1;
+  string student_id = 2;
+  string teacher_id = 3;
+}
+
+message CreateLabRequest {
+  string course_id = 1;
+  string teacher_id = 2;
+  string title = 3;
+}
+
+message ListLabsRequest { string course_id = 1; }
+
+message ListLabsResponse { repeated Lab labs = 1; }
+
+message GetLabRequest { string id = 1; }
+
+message SubmitLabRequest {
+  string lab_id = 1;
+  string student_id = 2;
+}
+
+message GradeLabRequest {
+  string lab_id = 1;
+  string student_id = 2;
+  string teacher_id = 3;
+  int32 grade = 4;
+}
