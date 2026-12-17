@@ -12,7 +12,7 @@ func (p *PGStorage) Counts(ctx context.Context, userID string) (models.Counts, e
 	const query = `
 		SELECT count(*), count(*) FILTER (WHERE status = 'done')
 		FROM task_state
-		WHERE user_id = $1::text::uuid`
+		WHERE user_id = $1`
 	var counts models.Counts
 	if err := p.pool.QueryRow(ctx, query, userID).Scan(&counts.Total, &counts.Done); err != nil {
 		return models.Counts{}, fmt.Errorf("count user tasks: %w", err)

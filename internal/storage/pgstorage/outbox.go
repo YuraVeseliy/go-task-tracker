@@ -37,7 +37,7 @@ func (s *OutboxStorage) WithNextEvent(ctx context.Context, send func(context.Con
 	if err := send(ctx, message); err != nil {
 		return models.OutboxMessage{}, false, fmt.Errorf("publish event %s: %w", message.ID, err)
 	}
-	if _, err := tx.Exec(ctx, `UPDATE outbox SET published_at = now() WHERE event_id = $1::text::uuid`, message.ID); err != nil {
+	if _, err := tx.Exec(ctx, `UPDATE outbox SET published_at = now() WHERE event_id = $1`, message.ID); err != nil {
 		return models.OutboxMessage{}, false, fmt.Errorf("mark event %s published: %w", message.ID, err)
 	}
 	if err := tx.Commit(ctx); err != nil {

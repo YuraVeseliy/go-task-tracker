@@ -14,7 +14,7 @@ func (r *PGStorage) UpdateTaskStatus(ctx context.Context, id, status string) (mo
 	err := pgx.BeginFunc(ctx, r.pool, func(tx pgx.Tx) error {
 		current, err := scanTask(tx.QueryRow(ctx, `
 			SELECT id::text, user_id::text, title, status, version FROM tasks
-			WHERE id = $1::text::uuid FOR UPDATE`, id))
+			WHERE id = $1 FOR UPDATE`, id))
 		if errors.Is(err, pgx.ErrNoRows) {
 			return fmt.Errorf("%w: task", models.ErrNotFound)
 		}
@@ -28,7 +28,7 @@ func (r *PGStorage) UpdateTaskStatus(ctx context.Context, id, status string) (mo
 
 		task.Status = status
 		task.Version++
-		_, err = tx.Exec(ctx, `UPDATE tasks SET status = $2, version = $3 WHERE id = $1::text::uuid`,
+		_, err = tx.Exec(ctx, `UPDATE tasks SET status = $2, version = $3 WHERE id = $1`,
 			task.ID, task.Status, task.Version)
 		if err != nil {
 			return fmt.Errorf("update task: %w", err)

@@ -19,7 +19,7 @@ func (p *PGStorage) EnrollStudent(ctx context.Context, courseID, studentID, teac
 			return err
 		}
 		_, err := tx.Exec(ctx, `INSERT INTO enrollments (course_id, student_id)
-			VALUES ($1::text::uuid, $2::text::uuid) ON CONFLICT DO NOTHING`, courseID, studentID)
+			VALUES ($1, $2) ON CONFLICT DO NOTHING`, courseID, studentID)
 		if err != nil {
 			return err
 		}
@@ -33,7 +33,7 @@ func (p *PGStorage) AddLab(ctx context.Context, lab models.Lab, teacherID string
 			return err
 		}
 		_, err := tx.Exec(ctx, `INSERT INTO labs (id, course_id, title)
-			VALUES ($1::text::uuid, $2::text::uuid, $3)`, lab.ID, lab.CourseID, lab.Title)
+			VALUES ($1, $2, $3)`, lab.ID, lab.CourseID, lab.Title)
 		if err != nil {
 			return err
 		}
@@ -43,7 +43,7 @@ func (p *PGStorage) AddLab(ctx context.Context, lab models.Lab, teacherID string
 
 func lockCourse(ctx context.Context, tx pgx.Tx, courseID, teacherID string) error {
 	var ownerID string
-	err := tx.QueryRow(ctx, `SELECT teacher_id::text FROM courses WHERE id = $1::text::uuid FOR UPDATE`, courseID).Scan(&ownerID)
+	err := tx.QueryRow(ctx, `SELECT teacher_id::text FROM courses WHERE id = $1 FOR UPDATE`, courseID).Scan(&ownerID)
 	if err != nil {
 		return rowError(err, "course")
 	}
@@ -59,11 +59,11 @@ func assignWorks(ctx context.Context, tx pgx.Tx, courseID string, labID, student
 			INSERT INTO lab_works (course_id, lab_id, student_id)
 			SELECT l.course_id, l.id, e.student_id
 			FROM labs l JOIN enrollments e USING (course_id)
-			WHERE l.course_id = $1::text::uuid
-				AND ($2::text IS NULL OR l.id = $2::text::uuid)
-				AND ($3::text IS NULL OR e.student_id = $3::text::uuid)
+			WHERE l.course_id = $1
+				AND ($2::uuid IS NULL OR l.id = $2)
+				AND ($3::uuid IS NULL OR e.student_id = $3)
 			ON CONFLICT (lab_id, student_id) DO NOTHING
-			RETURNING *
+			RETURNING `+workEventColumns+`
 		)
 		INSERT INTO outbox (event_id, work_id, payload)
 		SELECT gen_random_uuid(), id, to_jsonb(assigned) FROM assigned`, courseID, labID, studentID)

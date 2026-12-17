@@ -13,8 +13,14 @@ type eventProcessor[Event any] interface {
 	Handle(context.Context, Event) error
 }
 
+type messageReader interface {
+	FetchMessage(context.Context) (kafka.Message, error)
+	CommitMessages(context.Context, ...kafka.Message) error
+	Close() error
+}
+
 type Consumer[Event any] struct {
-	reader    *kafka.Reader
+	reader    messageReader
 	fields    func(Event) []zap.Field
 	processor eventProcessor[Event]
 	logger    *zap.Logger

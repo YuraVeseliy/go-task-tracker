@@ -23,7 +23,7 @@ func (r *PGStorage) ListUsers(ctx context.Context) ([]models.User, error) {
 
 func (r *PGStorage) GetUser(ctx context.Context, id string) (models.User, error) {
 	var user models.User
-	err := r.pool.QueryRow(ctx, `SELECT id::text, name, role FROM users WHERE id = $1::text::uuid`, id).Scan(&user.ID, &user.Name, &user.Role)
+	err := r.pool.QueryRow(ctx, `SELECT id::text, name, role FROM users WHERE id = $1`, id).Scan(&user.ID, &user.Name, &user.Role)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return models.User{}, fmt.Errorf("%w: user", models.ErrNotFound)
 	}
@@ -36,7 +36,7 @@ func (r *PGStorage) GetUser(ctx context.Context, id string) (models.User, error)
 func (r *PGStorage) ListTasks(ctx context.Context, userID, status string) ([]models.Task, error) {
 	rows, err := r.pool.Query(ctx, `
 		SELECT id::text, user_id::text, title, status, version FROM tasks
-		WHERE user_id = $1::text::uuid AND ($2 = '' OR status = $2)
+		WHERE user_id = $1 AND ($2 = '' OR status = $2)
 		ORDER BY created_at, id`, userID, status)
 	if err != nil {
 		return nil, fmt.Errorf("list tasks: %w", err)
@@ -50,7 +50,7 @@ func (r *PGStorage) ListTasks(ctx context.Context, userID, status string) ([]mod
 
 func (r *PGStorage) GetTask(ctx context.Context, id string) (models.Task, error) {
 	task, err := scanTask(r.pool.QueryRow(ctx, `
-		SELECT id::text, user_id::text, title, status, version FROM tasks WHERE id = $1::text::uuid`, id))
+		SELECT id::text, user_id::text, title, status, version FROM tasks WHERE id = $1`, id))
 	if errors.Is(err, pgx.ErrNoRows) {
 		return models.Task{}, fmt.Errorf("%w: task", models.ErrNotFound)
 	}

@@ -20,27 +20,18 @@ func (c *Consumer[Event]) Consume(ctx context.Context) error {
 			return fmt.Errorf("fetch %s: %w", c.label, err)
 		}
 		var event Event
-		if err := json.Unmarshal(message.Value, &event); err != nil {
-			return fmt.Errorf("decode %s at partition %d offset %d: %w", c.label, message.Partition, message.Offset, err)
+		eventErr := json.Unmarshal(message.Value, &event)
+		if eventErr == nil {
+			eventErr = c.processor.Validate(string(message.Key), &event)
 		}
-		if err := c.processor.Validate(string(message.Key), &event); err != nil {
-			return fmt.Errorf("validate %s at partition %d offset %d: %w", c.label, message.Partition, message.Offset, err)
+		position := []zap.Field{
+			zap.String("topic", message.Topic), zap.Int("partition", message.Partition),
+			zap.Int64("offset", message.Offset),
 		}
-		fields := c.fields(event)
-		for {
-			if err := c.processor.Handle(ctx, event); err != nil {
-				if ctx.Err() != nil {
-					return nil
-				}
-				c.logger.Warn(c.label+"_retry", append(fields, zap.Error(err))...)
-				select {
-				case <-ctx.Done():
-					return nil
-				case <-time.After(time.Second):
-					continue
-				}
-			}
-			break
+		if eventErr != nil {
+			c.logger.Warn(c.label+"_invalid", append(position, zap.Error(eventErr))...)
+		} else if !c.handle(ctx, event) {
+			return nil
 		}
 		if err := c.reader.CommitMessages(ctx, message); err != nil {
 			if ctx.Err() != nil {
@@ -48,10 +39,30 @@ func (c *Consumer[Event]) Consume(ctx context.Context) error {
 			}
 			return fmt.Errorf("commit %s: %w", c.label, err)
 		}
-		c.logger.Info(c.label+"_processed", append(fields,
-			zap.Int("partition", message.Partition), zap.Int64("offset", message.Offset))...)
+		if eventErr == nil {
+			c.logger.Info(c.label+"_processed", append(c.fields(event), position...)...)
+		}
 	}
 	return nil
+}
+
+func (c *Consumer[Event]) handle(ctx context.Context, event Event) bool {
+	for ctx.Err() == nil {
+		err := c.processor.Handle(ctx, event)
+		if err == nil {
+			return true
+		}
+		if ctx.Err() != nil {
+			return false
+		}
+		c.logger.Warn(c.label+"_retry", append(c.fields(event), zap.Error(err))...)
+		select {
+		case <-ctx.Done():
+			return false
+		case <-time.After(time.Second):
+		}
+	}
+	return false
 }
 
 func taskEventFields(event models.TaskEvent) []zap.Field {

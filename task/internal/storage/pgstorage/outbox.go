@@ -29,7 +29,7 @@ func appendEvent(ctx context.Context, tx pgx.Tx, eventType string, task models.T
 		return fmt.Errorf("encode event: %w", err)
 	}
 	_, err = tx.Exec(ctx, `INSERT INTO outbox (event_id, task_id, payload)
-		VALUES ($1::text::uuid, $2::text::uuid, $3::text::jsonb)`, event.EventID, event.TaskID, string(payload))
+		VALUES ($1, $2, $3)`, event.EventID, event.TaskID, string(payload))
 	if err != nil {
 		return fmt.Errorf("insert outbox event: %w", err)
 	}

@@ -15,7 +15,7 @@ func (p *PGStorage) ChangeWork(ctx context.Context, labID, studentID, teacherID 
 			SELECT w.id::text, w.course_id::text, w.lab_id::text, w.student_id::text,
 			       w.status, w.grade, w.version, c.teacher_id::text
 			FROM lab_works w JOIN courses c ON c.id = w.course_id
-			WHERE w.lab_id = $1::text::uuid AND w.student_id = $2::text::uuid FOR UPDATE OF w`, labID, studentID).
+			WHERE w.lab_id = $1 AND w.student_id = $2 FOR UPDATE OF w`, labID, studentID).
 			Scan(&work.ID, &work.CourseID, &work.LabID, &work.StudentID,
 				&work.Status, &work.Grade, &work.Version, &ownerID)
 		if err != nil {
@@ -41,13 +41,14 @@ func (p *PGStorage) ChangeWork(ctx context.Context, labID, studentID, teacherID 
 			work.Grade = grade
 		}
 		work.Version++
-		_, err = tx.Exec(ctx, `UPDATE lab_works SET status = $2, grade = $3, version = $4 WHERE id = $1::text::uuid`,
+		_, err = tx.Exec(ctx, `
+			WITH changed AS (
+				UPDATE lab_works SET status = $2, grade = $3, version = $4 WHERE id = $1
+				RETURNING `+workEventColumns+`
+			)
+			INSERT INTO outbox (event_id, work_id, payload)
+			SELECT gen_random_uuid(), id, to_jsonb(changed) FROM changed`,
 			work.ID, work.Status, work.Grade, work.Version)
-		if err != nil {
-			return err
-		}
-		_, err = tx.Exec(ctx, `INSERT INTO outbox (event_id, work_id, payload)
-			SELECT gen_random_uuid(), id, to_jsonb(w) FROM lab_works w WHERE id = $1::text::uuid`, work.ID)
 		return err
 	})
 	return work, err
