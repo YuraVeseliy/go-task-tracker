@@ -3,9 +3,9 @@ package academic_service_api
 import (
 	"context"
 
+	"github.com/student/go-task-tracker/academic/internal/api"
 	"github.com/student/go-task-tracker/academic/internal/models"
 	academicpb "github.com/student/go-task-tracker/academic/internal/pb/academic_api"
-	"github.com/student/go-task-tracker/internal/api"
 )
 
 func (s *AcademicServiceAPI) CreateLab(ctx context.Context, req *academicpb.CreateLabRequest) (*academicpb.Lab, error) {

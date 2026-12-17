@@ -4,9 +4,9 @@ import (
 	"time"
 
 	"github.com/segmentio/kafka-go"
-	"github.com/student/go-task-tracker/internal/models"
 	"github.com/student/go-task-tracker/stats/config"
 	"github.com/student/go-task-tracker/stats/internal/consumer"
+	"github.com/student/go-task-tracker/stats/internal/models"
 	"github.com/student/go-task-tracker/stats/internal/services/processors"
 )
 

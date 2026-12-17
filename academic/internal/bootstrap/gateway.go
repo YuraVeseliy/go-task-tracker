@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
-	"github.com/student/go-task-tracker/internal/api"
-	"github.com/student/go-task-tracker/internal/clients"
+	"github.com/student/go-task-tracker/academic/internal/api"
+	"github.com/student/go-task-tracker/academic/internal/clients"
 	httpSwagger "github.com/swaggo/http-swagger"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/encoding/protojson"

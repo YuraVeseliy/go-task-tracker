@@ -4,7 +4,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 	"github.com/student/go-task-tracker/academic/internal/models"
-	"github.com/student/go-task-tracker/internal/validation"
+	"github.com/student/go-task-tracker/academic/internal/validation"
 )
 
 func (s *AcademicServiceSuite) TestCreateLabPassesTeacherAndLabToStorage() {

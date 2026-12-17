@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/google/uuid"
-	"github.com/student/go-task-tracker/internal/validation"
 	"github.com/student/go-task-tracker/task/internal/models"
+	"github.com/student/go-task-tracker/task/internal/validation"
 )
 
 func (s *TaskService) CreateTask(ctx context.Context, userID, title string) (models.Task, error) {

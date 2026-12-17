@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/student/go-task-tracker/internal/api"
+	"github.com/student/go-task-tracker/task/internal/api"
 	"github.com/student/go-task-tracker/task/internal/models"
 	taskpb "github.com/student/go-task-tracker/task/internal/pb/task_api"
 	"go.uber.org/zap"

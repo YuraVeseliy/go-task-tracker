@@ -3,7 +3,7 @@ package statsService
 import (
 	"context"
 
-	events "github.com/student/go-task-tracker/internal/models"
+	events "github.com/student/go-task-tracker/stats/internal/models"
 	"go.uber.org/zap"
 )
 

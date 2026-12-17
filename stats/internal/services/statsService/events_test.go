@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
-	events "github.com/student/go-task-tracker/internal/models"
+	events "github.com/student/go-task-tracker/stats/internal/models"
 )
 
 func (s *StatsServiceSuite) TestHandleTaskEventInvalidatesCacheAfterStorage() {

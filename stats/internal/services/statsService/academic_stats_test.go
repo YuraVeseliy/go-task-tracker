@@ -5,18 +5,17 @@ import (
 	"errors"
 
 	"github.com/google/uuid"
-	events "github.com/student/go-task-tracker/internal/models"
 	"github.com/student/go-task-tracker/stats/internal/models"
 )
 
 func (s *StatsServiceSuite) TestGetCourseStatsAveragesOnlyGradedWork() {
 	courseID := uuid.NewString()
 	four, five := int32(4), int32(5)
-	works := []events.AcademicEvent{
-		{Status: events.StatusAssigned},
-		{Status: events.StatusSubmitted},
-		{Status: events.StatusGraded, Grade: &four},
-		{Status: events.StatusGraded, Grade: &five},
+	works := []models.AcademicEvent{
+		{Status: models.StatusAssigned},
+		{Status: models.StatusSubmitted},
+		{Status: models.StatusGraded, Grade: &four},
+		{Status: models.StatusGraded, Grade: &five},
 	}
 	s.academic.EXPECT().GetCourseID(s.ctx, courseID).Return(courseID, nil).Once()
 	s.storage.EXPECT().ListLabWorks(s.ctx, models.LabFilter{CourseID: courseID}).Return(works, nil).Once()
@@ -30,7 +29,7 @@ func (s *StatsServiceSuite) TestGetCourseStatsAveragesOnlyGradedWork() {
 
 func (s *StatsServiceSuite) TestGetLabStatsHasNoAverageUntilGraded() {
 	labID := uuid.NewString()
-	works := []events.AcademicEvent{{LabID: labID, Status: events.StatusSubmitted}}
+	works := []models.AcademicEvent{{LabID: labID, Status: models.StatusSubmitted}}
 	s.academic.EXPECT().GetLabID(s.ctx, labID).Return(labID, nil).Once()
 	s.storage.EXPECT().ListLabWorks(s.ctx, models.LabFilter{LabID: labID}).Return(works, nil).Once()
 

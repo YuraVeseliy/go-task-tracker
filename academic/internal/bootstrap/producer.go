@@ -2,8 +2,8 @@ package bootstrap
 
 import (
 	"github.com/student/go-task-tracker/academic/config"
+	"github.com/student/go-task-tracker/academic/internal/producer"
 	"github.com/student/go-task-tracker/academic/internal/storage/pgstorage"
-	"github.com/student/go-task-tracker/internal/producer"
 )
 
 func InitAcademicPublisher(cfg config.Config, storage *pgstorage.PGStorage) *producer.OutboxPublisher {

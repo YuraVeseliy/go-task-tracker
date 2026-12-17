@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/segmentio/kafka-go"
-	"github.com/student/go-task-tracker/internal/models"
+	"github.com/student/go-task-tracker/stats/internal/models"
 	"go.uber.org/zap"
 )
 

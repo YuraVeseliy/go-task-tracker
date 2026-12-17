@@ -3,7 +3,6 @@ package stats_service_api
 import (
 	"context"
 
-	events "github.com/student/go-task-tracker/internal/models"
 	"github.com/student/go-task-tracker/stats/internal/models"
 	academicpb "github.com/student/go-task-tracker/stats/internal/pb/academic_api"
 	statspb "github.com/student/go-task-tracker/stats/internal/pb/stats_api"
@@ -44,7 +43,7 @@ func labStatsMessage(report models.LabStats) *statspb.LabStats {
 	return response
 }
 
-func workMessage(work events.AcademicEvent) *academicpb.LabWork {
+func workMessage(work models.AcademicEvent) *academicpb.LabWork {
 	return &academicpb.LabWork{
 		Id: work.ID, CourseId: work.CourseID, LabId: work.LabID,
 		StudentId: work.StudentID, Status: work.Status, Grade: work.Grade,

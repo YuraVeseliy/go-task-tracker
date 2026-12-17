@@ -7,7 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/student/go-task-tracker/internal/models"
+	"github.com/student/go-task-tracker/academic/internal/models"
 )
 
 type OutboxStorage struct {

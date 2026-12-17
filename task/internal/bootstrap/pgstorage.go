@@ -1,14 +1,13 @@
 package bootstrap
 
 import (
-	runtime "github.com/student/go-task-tracker/internal/bootstrap"
 	"github.com/student/go-task-tracker/task/config"
 	"github.com/student/go-task-tracker/task/internal/storage/pgstorage"
 	"go.uber.org/zap"
 )
 
 func InitPGStorage(cfg config.Config) *pgstorage.PGStorage {
-	ctx, stop := runtime.ShutdownContext()
+	ctx, stop := ShutdownContext()
 	defer stop()
 	storage, err := pgstorage.NewPGStorage(ctx, cfg.DatabaseURL)
 	if err != nil {

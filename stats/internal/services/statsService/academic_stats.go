@@ -3,10 +3,8 @@ package statsService
 import (
 	"context"
 
-	events "github.com/student/go-task-tracker/internal/models"
-
-	"github.com/student/go-task-tracker/internal/validation"
 	"github.com/student/go-task-tracker/stats/internal/models"
+	"github.com/student/go-task-tracker/stats/internal/validation"
 )
 
 func (s *StatsService) GetStudentStats(ctx context.Context, id string) (models.LabStats, error) {
@@ -48,7 +46,7 @@ func (s *StatsService) labReport(ctx context.Context, filter models.LabFilter) (
 	report := models.LabStats{Works: works, Total: int64(len(works))}
 	var gradeSum int64
 	for _, work := range works {
-		if work.Status != events.StatusAssigned {
+		if work.Status != models.StatusAssigned {
 			report.Submitted++
 		}
 		if work.Grade != nil {

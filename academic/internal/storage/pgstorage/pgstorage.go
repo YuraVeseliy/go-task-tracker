@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	postgres "github.com/student/go-task-tracker/internal/storage/pgstorage"
 )
 
 type PGStorage struct {
@@ -13,7 +12,7 @@ type PGStorage struct {
 }
 
 func NewPGStorage(ctx context.Context, databaseURL string) (*PGStorage, error) {
-	pool, err := postgres.OpenPostgres(ctx, databaseURL)
+	pool, err := OpenPostgres(ctx, databaseURL)
 	if err != nil {
 		return nil, err
 	}
@@ -77,5 +76,5 @@ CREATE TABLE IF NOT EXISTS outbox (
 
 CREATE INDEX IF NOT EXISTS outbox_pending_idx ON outbox (position) WHERE published_at IS NULL;
 `
-	return postgres.InitSchema(ctx, s.pool, schema)
+	return InitSchema(ctx, s.pool, schema)
 }

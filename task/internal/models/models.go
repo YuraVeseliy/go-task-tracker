@@ -3,7 +3,7 @@ package models
 import (
 	"errors"
 
-	"github.com/student/go-task-tracker/internal/validation"
+	"github.com/student/go-task-tracker/task/internal/validation"
 )
 
 var (

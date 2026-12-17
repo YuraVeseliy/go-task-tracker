@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/student/go-task-tracker/academic/internal/models"
-	"github.com/student/go-task-tracker/internal/validation"
+	"github.com/student/go-task-tracker/academic/internal/validation"
 )
 
 func (s *AcademicService) CreateLab(ctx context.Context, courseID, teacherID, title string) (models.Lab, error) {

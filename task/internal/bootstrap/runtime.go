@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/student/go-task-tracker/internal/config"
+	"github.com/student/go-task-tracker/task/config"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/status"

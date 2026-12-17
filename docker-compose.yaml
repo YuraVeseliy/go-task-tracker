@@ -106,8 +106,6 @@ services:
   task-service:
     build:
       context: ./task
-      additional_contexts:
-        shared: ./internal
     environment:
       <<: *kafka-topics
       DATABASE_URL: postgres://task_app:task_dev@task-db:5432/task_db?sslmode=disable
@@ -124,8 +122,6 @@ services:
       - "127.0.0.1:8082:8082"
     build:
       context: ./stats
-      additional_contexts:
-        shared: ./internal
     environment:
       <<: *kafka-topics
       DATABASE_URL: postgres://stats_app:stats_dev@stats-db:5432/stats_db?sslmode=disable
@@ -144,8 +140,6 @@ services:
       - "127.0.0.1:8081:8081"
     build:
       context: ./academic
-      additional_contexts:
-        shared: ./internal
     environment:
       <<: *kafka-topics
       DATABASE_URL: postgres://academic_app:academic_dev@academic-db:5432/academic_db?sslmode=disable

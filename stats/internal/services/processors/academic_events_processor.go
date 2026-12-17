@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	"github.com/student/go-task-tracker/internal/models"
+	"github.com/student/go-task-tracker/stats/internal/models"
 )
 
 type academicEventsService interface {

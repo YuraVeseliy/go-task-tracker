@@ -1,7 +1,6 @@
 package bootstrap
 
 import (
-	runtime "github.com/student/go-task-tracker/internal/bootstrap"
 	"github.com/student/go-task-tracker/task/config"
 	"github.com/student/go-task-tracker/task/internal/api/task_service_api"
 	"github.com/student/go-task-tracker/task/internal/pb/swagger"
@@ -11,7 +10,7 @@ import (
 	"golang.org/x/sync/errgroup"
 )
 
-var serviceLogger = runtime.ServiceLogger("task-service")
+var serviceLogger = ServiceLogger("task-service")
 
 type App struct {
 	cfg     config.Config
@@ -23,24 +22,24 @@ func AppRun(app *App) {
 	publisher := InitTaskPublisher(app.cfg, app.storage)
 	defer publisher.Close()
 
-	run := runtime.NewRuntime(serviceLogger())
+	run := NewRuntime(serviceLogger())
 	defer run.Close()
 
-	grpcServer := runtime.NewGRPCServer(run.Logger)
+	grpcServer := NewGRPCServer(run.Logger)
 	taskpb.RegisterTaskServiceServer(grpcServer, app.api)
 
-	httpServer, closeGateway, err := runtime.NewHTTPServer(run.Context, app.cfg.GRPCAddr,
+	httpServer, closeGateway, err := NewHTTPServer(run.Context, app.cfg.GRPCAddr,
 		taskpb.RegisterTaskServiceHandler, swagger.Spec)
 	run.Check(err)
 	defer closeGateway()
 
 	group, groupCtx := errgroup.WithContext(run.Context)
-	group.Go(func() error { return runtime.ServeGRPC(groupCtx, grpcServer, app.cfg.GRPCAddr) })
+	group.Go(func() error { return ServeGRPC(groupCtx, grpcServer, app.cfg.GRPCAddr) })
 	group.Go(func() error {
 		publisher.Run(groupCtx)
 		return nil
 	})
-	group.Go(func() error { return runtime.ServeHTTP(groupCtx, httpServer, app.cfg.HTTPAddr) })
+	group.Go(func() error { return ServeHTTP(groupCtx, httpServer, app.cfg.HTTPAddr) })
 	run.Logger.Info("service_started", zap.String("grpc", app.cfg.GRPCAddr), zap.String("http", app.cfg.HTTPAddr))
 	run.Check(group.Wait())
 }

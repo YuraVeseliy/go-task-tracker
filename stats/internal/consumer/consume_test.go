@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/segmentio/kafka-go"
-	"github.com/student/go-task-tracker/internal/models"
+	"github.com/student/go-task-tracker/stats/internal/models"
 	"github.com/student/go-task-tracker/stats/internal/services/processors"
 	"go.uber.org/zap"
 )

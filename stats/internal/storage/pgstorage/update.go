@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	events "github.com/student/go-task-tracker/internal/models"
+	events "github.com/student/go-task-tracker/stats/internal/models"
 )
 
 func (p *PGStorage) ApplyTaskEvent(ctx context.Context, event events.TaskEvent) error {

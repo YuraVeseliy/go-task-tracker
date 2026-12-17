@@ -60,10 +60,3 @@ type AcademicEvent struct {
 	Grade     *int32 `json:"grade"`
 	Version   int64  `json:"version"`
 }
-
-type OutboxMessage struct {
-	ID      string
-	Key     string
-	Type    string
-	Payload string
-}

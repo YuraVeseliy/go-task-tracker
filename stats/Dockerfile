@@ -1,9 +1,7 @@
 FROM golang:1.25-bookworm AS build
 WORKDIR /src/stats
-COPY --from=shared go.mod go.sum /src/internal/
 COPY go.mod go.sum ./
 RUN go mod download
-COPY --from=shared . /src/internal/
 COPY . .
 ARG COVERAGE_FLAGS
 RUN CGO_ENABLED=0 GOFLAGS="$COVERAGE_FLAGS" go build -mod=readonly -trimpath -o /out/service ./cmd/app \

@@ -4,16 +4,15 @@ import (
 	"context"
 	"sync"
 
-	events "github.com/student/go-task-tracker/internal/models"
 	"github.com/student/go-task-tracker/stats/internal/models"
 	"go.uber.org/zap"
 )
 
 type StatsStorage interface {
 	Counts(context.Context, string) (models.Counts, error)
-	ApplyTaskEvent(context.Context, events.TaskEvent) error
-	ApplyAcademicEvent(context.Context, events.AcademicEvent) error
-	ListLabWorks(context.Context, models.LabFilter) ([]events.AcademicEvent, error)
+	ApplyTaskEvent(context.Context, models.TaskEvent) error
+	ApplyAcademicEvent(context.Context, models.AcademicEvent) error
+	ListLabWorks(context.Context, models.LabFilter) ([]models.AcademicEvent, error)
 }
 
 type StatsCache interface {

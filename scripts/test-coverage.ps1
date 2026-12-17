@@ -8,7 +8,7 @@ function Invoke-Checked {
     }
 }
 
-$modules = @('task', 'academic', 'stats', 'internal')
+$modules = @('task', 'academic', 'stats')
 $services = @('task-service', 'academic-service', 'stats-service')
 $ports = @{ task = 8080; academic = 8081; stats = 8082 }
 $modulePrefix = 'github.com/student/go-task-tracker'
@@ -28,7 +28,7 @@ try {
         Invoke-Checked go @('-C', $module, 'list', '-f', '{{if .GoFiles}}{{.ImportPath}}{{end}}', './...') |
             Where-Object { $_ -and $_ -notmatch '/(mocks|internal/pb/(task_api|academic_api|stats_api))$' }
     }
-    $linked = foreach ($module in $modules[0..2]) {
+    $linked = foreach ($module in $modules) {
         Invoke-Checked go @('-C', $module, 'list', '-deps', './cmd/app')
     }
     $unlinked = @($packages | Where-Object { $_ -notin $linked })
@@ -55,28 +55,28 @@ services:
   redis:
     ports: !override []
 '@
-    foreach ($module in $modules[0..2]) {
+    foreach ($module in $modules) {
         $override += [Environment]::NewLine + @"
   $module-service:
     <<: *coverage
     ports: !override ["127.0.0.1::$($ports[$module])"]
     build:
       args:
-        COVERAGE_FLAGS: "-cover -covermode=atomic -coverpkg=$modulePrefix/$module/...,$modulePrefix/internal/..."
+        COVERAGE_FLAGS: "-cover -covermode=atomic -coverpkg=$modulePrefix/$module/..."
 "@
     }
     Set-Content -LiteralPath $overridePath -Value $override -Encoding ascii
 
     $started = $true
     Invoke-Checked docker ($compose + @('up', '--build', '-d') + $services)
-    foreach ($module in $modules[0..2]) {
+    foreach ($module in $modules) {
         $key = "TRACKER_TEST_$($module.ToUpperInvariant())_URL"
         $previousURLs[$key] = [Environment]::GetEnvironmentVariable($key)
         $endpoint = (Invoke-Checked docker ($compose + @('port', "$module-service", "$($ports[$module])"))).Trim()
         [Environment]::SetEnvironmentVariable($key, "http://$endpoint")
     }
 
-    foreach ($module in $modules[0..2]) {
+    foreach ($module in $modules) {
         $database = Invoke-Checked docker ($compose + @(
             'exec', '-T', "$module-db", 'psql', '-X', '-v', 'ON_ERROR_STOP=1', '-U', "$($module)_app",
             '-d', "$($module)_db", '-Atc', 'SELECT current_database(), current_user'

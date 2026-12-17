@@ -8,8 +8,7 @@ import (
 	"context"
 
 	mock "github.com/stretchr/testify/mock"
-	"github.com/student/go-task-tracker/internal/models"
-	models0 "github.com/student/go-task-tracker/stats/internal/models"
+	"github.com/student/go-task-tracker/stats/internal/models"
 )
 
 // NewStatsStorage creates a new instance of StatsStorage. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
@@ -163,22 +162,22 @@ func (_c *StatsStorage_ApplyTaskEvent_Call) RunAndReturn(run func(context1 conte
 }
 
 // Counts provides a mock function for the type StatsStorage
-func (_mock *StatsStorage) Counts(context1 context.Context, s string) (models0.Counts, error) {
+func (_mock *StatsStorage) Counts(context1 context.Context, s string) (models.Counts, error) {
 	ret := _mock.Called(context1, s)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Counts")
 	}
 
-	var r0 models0.Counts
+	var r0 models.Counts
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string) (models0.Counts, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) (models.Counts, error)); ok {
 		return returnFunc(context1, s)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string) models0.Counts); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) models.Counts); ok {
 		r0 = returnFunc(context1, s)
 	} else {
-		r0 = ret.Get(0).(models0.Counts)
+		r0 = ret.Get(0).(models.Counts)
 	}
 	if returnFunc, ok := ret.Get(1).(func(context.Context, string) error); ok {
 		r1 = returnFunc(context1, s)
@@ -218,18 +217,18 @@ func (_c *StatsStorage_Counts_Call) Run(run func(context1 context.Context, s str
 	return _c
 }
 
-func (_c *StatsStorage_Counts_Call) Return(counts models0.Counts, err error) *StatsStorage_Counts_Call {
+func (_c *StatsStorage_Counts_Call) Return(counts models.Counts, err error) *StatsStorage_Counts_Call {
 	_c.Call.Return(counts, err)
 	return _c
 }
 
-func (_c *StatsStorage_Counts_Call) RunAndReturn(run func(context1 context.Context, s string) (models0.Counts, error)) *StatsStorage_Counts_Call {
+func (_c *StatsStorage_Counts_Call) RunAndReturn(run func(context1 context.Context, s string) (models.Counts, error)) *StatsStorage_Counts_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // ListLabWorks provides a mock function for the type StatsStorage
-func (_mock *StatsStorage) ListLabWorks(context1 context.Context, labFilter models0.LabFilter) ([]models.AcademicEvent, error) {
+func (_mock *StatsStorage) ListLabWorks(context1 context.Context, labFilter models.LabFilter) ([]models.AcademicEvent, error) {
 	ret := _mock.Called(context1, labFilter)
 
 	if len(ret) == 0 {
@@ -238,17 +237,17 @@ func (_mock *StatsStorage) ListLabWorks(context1 context.Context, labFilter mode
 
 	var r0 []models.AcademicEvent
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, models0.LabFilter) ([]models.AcademicEvent, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, models.LabFilter) ([]models.AcademicEvent, error)); ok {
 		return returnFunc(context1, labFilter)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, models0.LabFilter) []models.AcademicEvent); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, models.LabFilter) []models.AcademicEvent); ok {
 		r0 = returnFunc(context1, labFilter)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).([]models.AcademicEvent)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, models0.LabFilter) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(context.Context, models.LabFilter) error); ok {
 		r1 = returnFunc(context1, labFilter)
 	} else {
 		r1 = ret.Error(1)
@@ -263,20 +262,20 @@ type StatsStorage_ListLabWorks_Call struct {
 
 // ListLabWorks is a helper method to define mock.On call
 //   - context1 context.Context
-//   - labFilter models0.LabFilter
+//   - labFilter models.LabFilter
 func (_e *StatsStorage_Expecter) ListLabWorks(context1 any, labFilter any) *StatsStorage_ListLabWorks_Call {
 	return &StatsStorage_ListLabWorks_Call{Call: _e.mock.On("ListLabWorks", context1, labFilter)}
 }
 
-func (_c *StatsStorage_ListLabWorks_Call) Run(run func(context1 context.Context, labFilter models0.LabFilter)) *StatsStorage_ListLabWorks_Call {
+func (_c *StatsStorage_ListLabWorks_Call) Run(run func(context1 context.Context, labFilter models.LabFilter)) *StatsStorage_ListLabWorks_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 models0.LabFilter
+		var arg1 models.LabFilter
 		if args[1] != nil {
-			arg1 = args[1].(models0.LabFilter)
+			arg1 = args[1].(models.LabFilter)
 		}
 		run(
 			arg0,
@@ -291,7 +290,7 @@ func (_c *StatsStorage_ListLabWorks_Call) Return(academicEvents []models.Academi
 	return _c
 }
 
-func (_c *StatsStorage_ListLabWorks_Call) RunAndReturn(run func(context1 context.Context, labFilter models0.LabFilter) ([]models.AcademicEvent, error)) *StatsStorage_ListLabWorks_Call {
+func (_c *StatsStorage_ListLabWorks_Call) RunAndReturn(run func(context1 context.Context, labFilter models.LabFilter) ([]models.AcademicEvent, error)) *StatsStorage_ListLabWorks_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -390,23 +389,23 @@ func (_c *StatsCache_DeleteCounts_Call) RunAndReturn(run func(context1 context.C
 }
 
 // GetCounts provides a mock function for the type StatsCache
-func (_mock *StatsCache) GetCounts(context1 context.Context, s string) (models0.Counts, bool, error) {
+func (_mock *StatsCache) GetCounts(context1 context.Context, s string) (models.Counts, bool, error) {
 	ret := _mock.Called(context1, s)
 
 	if len(ret) == 0 {
 		panic("no return value specified for GetCounts")
 	}
 
-	var r0 models0.Counts
+	var r0 models.Counts
 	var r1 bool
 	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string) (models0.Counts, bool, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) (models.Counts, bool, error)); ok {
 		return returnFunc(context1, s)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string) models0.Counts); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) models.Counts); ok {
 		r0 = returnFunc(context1, s)
 	} else {
-		r0 = ret.Get(0).(models0.Counts)
+		r0 = ret.Get(0).(models.Counts)
 	}
 	if returnFunc, ok := ret.Get(1).(func(context.Context, string) bool); ok {
 		r1 = returnFunc(context1, s)
@@ -451,18 +450,18 @@ func (_c *StatsCache_GetCounts_Call) Run(run func(context1 context.Context, s st
 	return _c
 }
 
-func (_c *StatsCache_GetCounts_Call) Return(counts models0.Counts, b bool, err error) *StatsCache_GetCounts_Call {
+func (_c *StatsCache_GetCounts_Call) Return(counts models.Counts, b bool, err error) *StatsCache_GetCounts_Call {
 	_c.Call.Return(counts, b, err)
 	return _c
 }
 
-func (_c *StatsCache_GetCounts_Call) RunAndReturn(run func(context1 context.Context, s string) (models0.Counts, bool, error)) *StatsCache_GetCounts_Call {
+func (_c *StatsCache_GetCounts_Call) RunAndReturn(run func(context1 context.Context, s string) (models.Counts, bool, error)) *StatsCache_GetCounts_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // SetCounts provides a mock function for the type StatsCache
-func (_mock *StatsCache) SetCounts(context1 context.Context, s string, counts models0.Counts) error {
+func (_mock *StatsCache) SetCounts(context1 context.Context, s string, counts models.Counts) error {
 	ret := _mock.Called(context1, s, counts)
 
 	if len(ret) == 0 {
@@ -470,7 +469,7 @@ func (_mock *StatsCache) SetCounts(context1 context.Context, s string, counts mo
 	}
 
 	var r0 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string, models0.Counts) error); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, models.Counts) error); ok {
 		r0 = returnFunc(context1, s, counts)
 	} else {
 		r0 = ret.Error(0)
@@ -486,12 +485,12 @@ type StatsCache_SetCounts_Call struct {
 // SetCounts is a helper method to define mock.On call
 //   - context1 context.Context
 //   - s string
-//   - counts models0.Counts
+//   - counts models.Counts
 func (_e *StatsCache_Expecter) SetCounts(context1 any, s any, counts any) *StatsCache_SetCounts_Call {
 	return &StatsCache_SetCounts_Call{Call: _e.mock.On("SetCounts", context1, s, counts)}
 }
 
-func (_c *StatsCache_SetCounts_Call) Run(run func(context1 context.Context, s string, counts models0.Counts)) *StatsCache_SetCounts_Call {
+func (_c *StatsCache_SetCounts_Call) Run(run func(context1 context.Context, s string, counts models.Counts)) *StatsCache_SetCounts_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -501,9 +500,9 @@ func (_c *StatsCache_SetCounts_Call) Run(run func(context1 context.Context, s st
 		if args[1] != nil {
 			arg1 = args[1].(string)
 		}
-		var arg2 models0.Counts
+		var arg2 models.Counts
 		if args[2] != nil {
-			arg2 = args[2].(models0.Counts)
+			arg2 = args[2].(models.Counts)
 		}
 		run(
 			arg0,
@@ -519,7 +518,7 @@ func (_c *StatsCache_SetCounts_Call) Return(err error) *StatsCache_SetCounts_Cal
 	return _c
 }
 
-func (_c *StatsCache_SetCounts_Call) RunAndReturn(run func(context1 context.Context, s string, counts models0.Counts) error) *StatsCache_SetCounts_Call {
+func (_c *StatsCache_SetCounts_Call) RunAndReturn(run func(context1 context.Context, s string, counts models.Counts) error) *StatsCache_SetCounts_Call {
 	_c.Call.Return(run)
 	return _c
 }

@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/student/go-task-tracker/academic/internal/models"
-	"github.com/student/go-task-tracker/internal/validation"
+	"github.com/student/go-task-tracker/academic/internal/validation"
 )
 
 func (s *AcademicService) requireRole(ctx context.Context, profileID, required string) error {

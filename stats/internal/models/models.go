@@ -1,9 +1,6 @@
 package models
 
-import (
-	"errors"
-	events "github.com/student/go-task-tracker/internal/models"
-)
+import "errors"
 
 var ErrInvalidUserID = errors.New("user ID must be a UUID")
 var ErrNotStudent = errors.New("the profile is not a student")
@@ -37,5 +34,5 @@ type LabStats struct {
 	Submitted    int64
 	Graded       int64
 	AverageGrade *float64
-	Works        []events.AcademicEvent
+	Works        []AcademicEvent
 }

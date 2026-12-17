@@ -1,8 +1,8 @@
 package bootstrap
 
 import (
-	"github.com/student/go-task-tracker/internal/producer"
 	"github.com/student/go-task-tracker/task/config"
+	"github.com/student/go-task-tracker/task/internal/producer"
 	"github.com/student/go-task-tracker/task/internal/storage/pgstorage"
 )
 

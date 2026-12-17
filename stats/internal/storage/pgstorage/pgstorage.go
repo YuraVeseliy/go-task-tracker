@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	postgres "github.com/student/go-task-tracker/internal/storage/pgstorage"
 )
 
 type PGStorage struct {
@@ -13,7 +12,7 @@ type PGStorage struct {
 }
 
 func NewPGStorage(ctx context.Context, databaseURL string) (*PGStorage, error) {
-	pool, err := postgres.OpenPostgres(ctx, databaseURL)
+	pool, err := OpenPostgres(ctx, databaseURL)
 	if err != nil {
 		return nil, err
 	}
@@ -56,5 +55,5 @@ CREATE INDEX IF NOT EXISTS lab_work_state_course_idx ON lab_work_state (course_i
 CREATE INDEX IF NOT EXISTS lab_work_state_lab_idx ON lab_work_state (lab_id);
 CREATE INDEX IF NOT EXISTS lab_work_state_student_idx ON lab_work_state (student_id);
 `
-	return postgres.InitSchema(ctx, s.pool, schema)
+	return InitSchema(ctx, s.pool, schema)
 }

@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
+	"github.com/student/go-task-tracker/academic/internal/api"
 	"github.com/student/go-task-tracker/academic/internal/models"
 	academicpb "github.com/student/go-task-tracker/academic/internal/pb/academic_api"
-	"github.com/student/go-task-tracker/internal/api"
-	"github.com/student/go-task-tracker/internal/validation"
+	"github.com/student/go-task-tracker/academic/internal/validation"
 	"go.uber.org/zap"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

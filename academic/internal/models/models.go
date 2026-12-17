@@ -1,14 +1,11 @@
 package models
 
-import (
-	"errors"
-	events "github.com/student/go-task-tracker/internal/models"
-)
+import "errors"
 
 const (
-	StatusAssigned  = events.StatusAssigned
-	StatusSubmitted = events.StatusSubmitted
-	StatusGraded    = events.StatusGraded
+	StatusAssigned  = "assigned"
+	StatusSubmitted = "submitted"
+	StatusGraded    = "graded"
 )
 
 var (
@@ -29,4 +26,12 @@ type Lab struct {
 	Title    string
 }
 
-type Work = events.AcademicEvent
+type Work struct {
+	ID        string
+	CourseID  string
+	LabID     string
+	StudentID string
+	Status    string
+	Grade     *int32
+	Version   int64
+}

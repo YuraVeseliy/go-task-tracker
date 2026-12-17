@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 
-	events "github.com/student/go-task-tracker/internal/models"
 	"github.com/student/go-task-tracker/stats/internal/models"
 )
 
@@ -20,7 +19,7 @@ func (p *PGStorage) Counts(ctx context.Context, userID string) (models.Counts, e
 	return counts, nil
 }
 
-func (p *PGStorage) ListLabWorks(ctx context.Context, filter models.LabFilter) ([]events.AcademicEvent, error) {
+func (p *PGStorage) ListLabWorks(ctx context.Context, filter models.LabFilter) ([]models.AcademicEvent, error) {
 	rows, err := p.pool.Query(ctx, `
 		SELECT id::text, course_id::text, lab_id::text, student_id::text, status, grade
 		FROM lab_work_state
@@ -33,9 +32,9 @@ func (p *PGStorage) ListLabWorks(ctx context.Context, filter models.LabFilter) (
 	}
 	defer rows.Close()
 
-	var works []events.AcademicEvent
+	var works []models.AcademicEvent
 	for rows.Next() {
-		var work events.AcademicEvent
+		var work models.AcademicEvent
 		err := rows.Scan(&work.ID, &work.CourseID, &work.LabID, &work.StudentID, &work.Status, &work.Grade)
 		if err != nil {
 			return nil, fmt.Errorf("read lab work: %w", err)

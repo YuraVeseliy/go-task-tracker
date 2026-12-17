@@ -3,7 +3,7 @@ package task_service_api
 import (
 	"context"
 
-	"github.com/student/go-task-tracker/internal/api"
+	"github.com/student/go-task-tracker/task/internal/api"
 	"github.com/student/go-task-tracker/task/internal/models"
 	taskpb "github.com/student/go-task-tracker/task/internal/pb/task_api"
 )
